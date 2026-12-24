@@ -1,0 +1,22 @@
+# SWAP measurement with classical feedback
+
+> Given one pure shared state, what reverse communication is needed for SWAP statistics on two remote registers?
+
+## Start with the task
+
+- [Result and costs](README.md) gives the balanced resource and the bit counts.
+- [Scientific route](science/README.md) connects the two-qubit example to the general theorem.
+- [Model](science/model.md) sets the prior, allowed operations and worst-case communication budget. Bob decides. The sign measurement may destroy the inputs.
+
+## Locate the proofs
+
+- [Circuit](science/protocol.md) derives the equal Bell amplitudes, deferred phase correction and qubit gate count.
+- [Converse](science/converse.md) proves the interactive row bound, exact reverse threshold, optimal one-way bias and rare-sector gain. Only the specified family has the exact n-bit theorem for n at least two.
+- [General spectrum](science/spectrum.md) states the constant-factor weighted bias bounds and derives a finite semidefinite program. Do not interpret these as multiplicative error bounds or optimal gate counts.
+- [Attribution](references/RELATED_WORK.md) and [bibliography](references/sources.bib) separate prior distillation formulas from the communication question.
+
+## Learn or reproduce
+
+- [Milestone map](learning/MILESTONES.md) orders the background and new arguments.
+- [Reading guide](learning/WATROUS_BRIDGE.md) connects Watrous to this notation.
+- [Checks](verification/README.md) describes the coverage and expected output of [the executable test](verification/check.py). Run python3 verification/check.py with NumPy installed.
