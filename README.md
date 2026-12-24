@@ -14,7 +14,7 @@ Let $`d=2^n`$. One shared state has a distinguished product label and a uniform 
 \sum_{j=1}^{d^2}|j,j\rangle\right).
 ```
 
-The labs keep their data in place on the first branch. On the second they use two oppositely directed teleportations to exchange the data. The classical records look the same on both branches, so the labs can interfere them to read the SWAP sign.
+The labs keep their data in place on the first branch. On the second they use two oppositely directed teleportations to exchange the data. The Bell records have the same distribution on both branches, so the labs can interfere them to read the SWAP sign.
 
 Bob sends only the shift part of his teleportation record. Alice measures the corrected register and sends the result forward. Bob now knows which phase to remove from his control qubit. The [circuit](science/protocol.md) uses a linear number of local gates, $`3n+1`$ forward bits and $`n`$ reverse bits. The [lower bound](science/converse.md) permits arbitrary interaction and unlimited forward messages.
 
@@ -22,7 +22,7 @@ Bob sends only the shift part of his teleportation record. Alice measures the co
 | --- | --- |
 | Deterministic teleportation of one input | Impossible for $`d\gt2`$ |
 | Exact SWAP statistics | Possible with feedback |
-| Entanglement consumed | One pure state of Schmidt rank $`d^2+1`$ and entropy $`n+1`$ bits |
+| Shared state consumed | One pure state of Schmidt rank $`d^2+1`$ and entropy $`n+1`$ bits |
 
 The distinction comes from the distribution of the Schmidt weights. Ordinary teleportation using a maximally entangled pair costs only $`n`$ ebits. This example uses a different state with **more** entropy.
 
@@ -34,7 +34,7 @@ For the [weighted Werner test](science/model.md), the labs guess which SWAP sect
 V/5\le\beta_b(a)\le\min\{1,10V\}.
 ```
 
-This bounds bias up to a constant factor. The exact success probability for general intermediate budgets remains open. The [one-way formula and rare-sector example](science/converse.md) show how much can be lost by measuring the resource label too soon.
+This bounds bias up to a constant factor. For intermediate budgets the bounds need not coincide. The [one-way formula and rare-sector example](science/converse.md) show how much can be lost by measuring the resource label too soon.
 
 ## Reading and reproduction
 

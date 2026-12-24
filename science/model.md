@@ -46,6 +46,6 @@ The prior-weighted difference of these two Werner states is $`F/d^2`$. For a bin
 
 Always guessing plus already gives $`1/d`$. For example, at $`d=4`$ the priors are $`5/8`$ and $`3/8`$. An exact measurement must improve the success probability from $`5/8`$ to one.
 
-**Why perfect bias is decisive.** At success one, the effective effect for plus on the data must act as the identity on the entire symmetric space and vanish on the antisymmetric space. Take traces of the two positive error effects on their respective sectors. Both traces vanish, so their positive square roots annihilate those sectors. Thus the only perfect effects are $`P_\pm`$. Conversely those effects give bias one. Below one, the bias is an average discrimination guarantee for the stated priors. It does not quantify worst-case measurement error.
+**Why perfect bias is decisive.** At success one, the operator for the plus outcome on the data must act as the identity on the entire symmetric space and vanish on the antisymmetric space. Take traces of the two positive error effects on their respective sectors. Both traces vanish, so their positive square roots annihilate those sectors. Thus the only perfect effects are $`P_\pm`$. Conversely those effects give bias one. Below one, the bias is an average discrimination guarantee for the stated priors. It does not quantify worst-case measurement error.
 
 Continue to [the exact protocol](protocol.md), [the limits on feedback](converse.md) or [general pure resources](spectrum.md).
