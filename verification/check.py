@@ -1,5 +1,6 @@
 """Finite, deterministic checks for distributed SWAP measurement. Requires NumPy."""
 
+from fractions import Fraction
 from itertools import permutations, product
 from math import sqrt
 
@@ -200,9 +201,62 @@ def check_arithmetic():
     print("Integer feedback and support bounds passed.")
 
 
+def check_reply_reduction():
+    """Input-dependent replies. All path probabilities are exact fractions."""
+    half, high = Fraction(1, 2), Fraction(9, 10)
+    rows = (
+        (half, (high, high)),
+        (Fraction(8, 9), (0, high)),
+        (Fraction(1, 9), (high, 0)),
+    )
+    joint = []
+    forward = []
+    unchecked = []
+    for index, (p_zero, accept) in enumerate(rows):
+        prob = (p_zero, 1 - p_zero)
+        joint.append(tuple(prob[r] * accept[r] for r in range(2)))
+        match = checked = ignored = 0
+        for guess, actual in product(range(2), repeat=2):
+            weight = half * prob[actual]
+            if guess == actual:
+                match += weight
+                checked += weight * accept[actual]
+                ignored += weight * accept[actual]
+            else:
+                checked += weight * half
+                # An inconsistent echo never occurs in the original protocol.
+                # Bob knows both signs here and could answer incorrectly on it.
+                ignored += weight * int(index != 0)
+        require(match == half, "total match probability")
+        require(checked == half * sum(joint[-1]) + half**2, "affine identity")
+        forward.append(checked)
+        unchecked.append(ignored)
+
+    require([sum(row) for row in joint] == [high, 1 - high, 1 - high], "actual law")
+    require(forward == [Fraction(x, 10) for x in (7, 3, 3)], "checked guesses")
+    for r in range(2):
+        gaps = [joint[0][r] - row[r] for row in joint[1:]]
+        require(sorted(gaps) == [Fraction(7, 20), Fraction(9, 20)], "joint gaps")
+        require(any(row[r] == high for _, row in rows[1:]), "blind conditional branch")
+    for i in (1, 2):
+        require(forward[0] - forward[i] == Fraction(2, 5), "simultaneous gaps")
+        require(sum(rows[i][1]) * half == Fraction(9, 20), "wrong conditional average")
+        require(unchecked[0] < unchecked[i], "unchecked echo can reverse the gap")
+
+    # An early terminal path uses a single all-zero suffix, even with no replies.
+    for b in range(5):
+        guesses = list(product(range(2), repeat=b))
+        for length in range(b + 1):
+            for path in product(range(2), repeat=length):
+                matches = [s for s in guesses if s[:length] == path and not any(s[length:])]
+                require(matches == [path + (0,) * (b - length)], "unique padded match")
+    print("Checked reply guesses, simultaneous gaps and early stopping passed.")
+
+
 if __name__ == "__main__":
     check_arithmetic()
     check_qubit_conversion()
+    check_reply_reduction()
     for dimension in (2, 4):
         check_protocol(dimension, 1, dimension, True)
     for dimension in (2, 3, 4, 5):

@@ -18,6 +18,10 @@ The [one-way solution](converse.md#optimal-bias-without-feedback) exactly matche
 
 The [general tradeoff](spectrum.md) asks which Schmidt labels can interfere within a budget. A semidefinite program bounds the bias using only the Schmidt amplitudes, the input dimension and the number of possible replies. The proof gives an explicit way to turn a feasible allocation into a protocol, and a converse that also covers many rounds. The exact optimum between the endpoints remains open. Turning a high-dimensional optimal allocation into a short circuit is a separate question.
 
+## From one sign to search
+
+[Guess a complete reply](search.md) to convert a bounded-feedback test into a one-way test. A two-pair example shows why fixing a single conditional branch can miss a defect. The companion entropy argument then gives an extensive Bell-pair requirement for any fixed reverse budget. This use of the transcript accounts for unconditional probabilities, independently of the pure-state conversion criterion.
+
 ## Evidence and boundaries
 
 The resources here are pure, the local controls ideal and the reported guarantee unconditional. A supply of noisy entangled states, a promise to return the resource or a requirement to preserve the measured subspace may change the cost. The [comparison with prior work](../references/RELATED_WORK.md) separates these questions from distillation, channel discrimination and repeated overlap estimation. [Finite checks](../verification/README.md) build the actual measurement effects. For a guided study, begin with the [reading bridge](../learning/WATROUS_BRIDGE.md).

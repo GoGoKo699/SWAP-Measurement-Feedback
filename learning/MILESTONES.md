@@ -122,13 +122,13 @@ Builds on M10, M18 · Watrous §6.2.3 · [Read the matrix bounds](../science/con
 
 ### M20 · How do fixed replies constrain Alice?
 
-Freeze each possible return string. Sum the refined effects once per string and identify the factor equal to the number of possible replies.
+Freeze each possible return string. Sum the refined effects once per string and identify the factor equal to the number of possible replies. Give a unique padded string even to paths with no reply.
 
 Builds on M09, M11 · Watrous §6.1.3 · [Read the row bound](../science/converse.md#the-row-bound-for-interactive-protocols)
 
 ### M21 · Why does the reverse alphabet appear just once?
 
-Pair Alice’s fixed-string normalization with true joint completeness. Cauchy–Schwarz then bounds a whole score row, including tails of arbitrarily high rank.
+Pair Alice’s fixed-string normalization with true joint completeness. Cauchy–Schwarz then bounds a whole score row, including tails of arbitrarily high rank. In the [search example](../science/search.md), recover both gaps by checking the guess against the actual reply.
 
 Builds on M18, M20 · Watrous §6.1.3 · [Read the row bound](../science/converse.md#the-row-bound-for-interactive-protocols)
 
@@ -182,6 +182,6 @@ Builds on M19, M21, M28 · Watrous §6.1.3 and 6.2.3 · [Read the dual and norm 
 
 ### M30 · What does feedback buy?
 
-Reconcile exact conversion, the balanced measurement, rare-sector gain and general constant-factor bounds. Separate supplied-state costs, communication, average bias and exactness using the finite examples.
+Reconcile exact conversion, the balanced measurement, rare-sector gain and general constant-factor bounds. Separate supplied-state costs, communication, average bias and exactness using the finite examples. Explain why one bit retains a 0.4 gap for [search](../science/search.md) without settling the optimum for a general spectrum.
 
 Builds on M22, M24, M25, M29 · Watrous §3.1.1 and 6.2.1 · [Read the synthesis](../science/README.md)

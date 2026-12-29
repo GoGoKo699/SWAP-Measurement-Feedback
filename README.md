@@ -36,6 +36,10 @@ V/5\le\beta_b(a)\le\min\{1,10V\}.
 
 This bounds bias up to a constant factor. For intermediate budgets the bounds need not coincide. The [one-way formula and rare-sector example](science/converse.md) show how much can be lost by measuring the resource label too soon.
 
+## Does a single reply help search?
+
+For a different decision, Bob must detect any negative sign among many pairs. The [complete reply argument](science/search.md) turns one bit of feedback at 90% worst-case success into a forward-only test at 70%. [Distributed SWAP Search](https://github.com/GoGoKo699/Distributed-SWAP-Search) proves that even this weaker test needs order $`n\log_2 d`$ Bell pairs for $`n`$ pairs of dimension $`d\ge n^2`$. Here the resource is a supply of Bell pairs and $`n`$ counts pairs. The exact threshold above concerns one specified state and counts qubits per input.
+
 ## Reading and reproduction
 
 - [Science guide](science/README.md) connects the measurement, circuit, converse and general tradeoff.

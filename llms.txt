@@ -13,6 +13,7 @@
 - [Circuit](science/protocol.md) derives the equal Bell amplitudes, deferred phase correction and qubit gate count.
 - [Converse](science/converse.md) proves the interactive row bound, exact reverse threshold, optimal one-way bias and rare-sector gain. Only the specified family has the exact n-bit theorem for n at least two.
 - [General spectrum](science/spectrum.md) states the constant-factor weighted bias bounds and derives a finite semidefinite program. Do not interpret these as multiplicative error bounds or optimal gate counts.
+- [Bounded feedback in SWAP search](science/search.md) combines the complete reverse transcript with a companion entropy bound. Here n counts pairs and the success guarantee is worst case.
 - [Attribution](references/RELATED_WORK.md) and [bibliography](references/sources.bib) separate prior distillation formulas from the communication question.
 
 ## Learn or reproduce

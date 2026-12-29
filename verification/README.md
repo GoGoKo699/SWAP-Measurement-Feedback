@@ -6,7 +6,7 @@ Run [check.py](check.py) from the repository root with Python 3.10 or later and 
 python3 verification/check.py
 ```
 
-The script enumerates the measurement records deterministically. It requires no network access, random seed or input files. A successful run prints two confirmations and seven rows of measurement results. A failed check raises an exception.
+The script enumerates the measurement records deterministically. It requires no network access, random seed or input files. A successful run prints three confirmations and seven rows of measurement results. A failed check raises an exception.
 
 ## How to read the results
 
@@ -20,8 +20,15 @@ For visibility one, the two target effects are the symmetric and antisymmetric p
 | Qubit exception | Four diagonal filters followed by ordinary teleportation and a local SWAP measurement | Filter completeness and both projectors with zero feedback |
 | [Unequal Schmidt weights](../science/spectrum.md) | Input dimension 3 embedded in 4 with common and switched registers of dimension 2 each | Both effects at visibility 21/59 |
 | [Converse](../science/converse.md) | All seven flag measurements | Compressed signed bias, contraction, entry and row bounds |
+| [Search with one reply](../science/search.md) | Both guesses and both replies for three input sectors | Exact joint probabilities, mismatch rule and simultaneous gaps |
 
 A record counts the two Bell labels for each teleportation link and Alice’s final switched-register outcome. The code sums the two pairs of flag results for each parity analytically. The bitwise circuit in dimension 2 uses one reply bit. The separate qubit conversion test checks how to save that bit.
+
+## A reply whose distribution depends on the input
+
+The [two-pair example](../science/search.md#a-trap-in-conditioning-on-one-reply) deliberately gives Bob both signs by teleportation. Using exact fractions, the script checks that each reply alone misses one conditional gap. Including both replies and randomizing mismatches halves both original gaps from 0.8 to 0.4. Averaging the conditional acceptance rates equally gives the wrong answer.
+
+The script also tests a possible rule for an inconsistent echo. Bob gives the wrong answer when it occurs. Such an echo is impossible in the original protocol, so this rule does not affect its performance. Ignoring consistency in the simulation now reverses the gaps. The checked simulation still works. For reverse budgets from zero through four bits, every possible early stopping prefix has exactly one zero-padded match.
 
 ## Unequal weights and finite parameter ranges
 
