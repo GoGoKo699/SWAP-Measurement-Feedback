@@ -168,7 +168,7 @@ For the last inequality, a majorized vector is a mixture of permutations of the 
 **Attainment.** [Nielsen's pure-state conversion theorem, Theorem 1](https://arxiv.org/pdf/quant-ph/9811053) allows deterministic conversion from $`\lambda`$ to $`\mu`$. For clarity, it uses only forward messages here. Write $`\lambda=\sum_s p_s\pi_s\mu`$ as a mixture of permutations. Alice's diagonal Kraus entry for outcome $`s`$ and occupied label $`i`$ is
 
 ```math
-\sqrt{\frac{p_s(\pi_s\mu)_i}{\lambda_i}} .
+\frac{\sqrt{p_s(\pi_s\mu)_i}}{\sqrt{\lambda_i}} .
 ```
 
 The squared entries sum to one at each occupied label. Complete the measurement arbitrarily on the unused subspace. Alice announces the outcome and both parties undo the permutation. Now Alice measures her data and her share in a maximally entangled basis of local dimension $`d`$. In the replacement experiment every outcome leaves Schmidt probabilities $`\mu`$ on Bob's two systems, because the Bell contraction transfers her resource half up to a known local unitary. Bob's optimal sign decision therefore reaches the bound.
@@ -189,9 +189,9 @@ Then $`G/4\le\beta_b(a)\le\min(1,G)`$. For the upper bound expand the score in t
 For the diagonal contribution Alice can measure the sector and tell Bob. The product sector gives bias $`1/d`$ by always choosing plus, and the uniform sector permits deterministic teleportation. For the cross contribution use the [rectangular filters](spectrum.md) with one singleton and a block of at most $`s=\min(d^2,dL)`$ tail labels. Divide the tail into $`K=\lceil d^2/s\rceil`$ blocks, using each label once. Alice's filter for a block passes those labels and multiplies the singleton amplitude by $`1/\sqrt K`$. The squared filters sum to identity on the resource support. Summing the rectangular payoffs before the factor of one half gives
 
 ```math
-\frac{2}{d}\sqrt{\frac{1-p}{K}}\,
+\frac{2}{d}\frac{\sqrt{1-p}}{\sqrt{K}}\,
 \frac{d^2\sqrt p}{d}
-=2\sqrt{\frac{p(1-p)}{K}} .
+=2\frac{\sqrt{p(1-p)}}{\sqrt{K}} .
 ```
 
 Since $`K=\lceil\max(1,d/L)\rceil`$, the coherent protocol realizes at least $`1/(2\sqrt 2)`$ times the last term in $`G`$. The diagonal protocol realizes the first two terms. Taking the larger guarantee gives at least $`G/(1+2\sqrt2)\ge G/4`$.

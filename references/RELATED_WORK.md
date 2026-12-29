@@ -19,3 +19,7 @@ The [earlier distributed SWAP analysis](https://github.com/GoGoKo699/Entanglemen
 [Lim](https://arxiv.org/abs/2610.04288) studies how many orthogonal maximally entangled states one feedback message can help distinguish. We count the bits in the reverse messages, with two subspaces as hypotheses and a separate resource. The [general spectrum theorem](../science/spectrum.md) connects that bit count to the sizes of the two sets of Schmidt labels that can interfere in a branch.
 
 See the [bibliography](sources.bib) for the sources and [reading guide](../learning/WATROUS_BRIDGE.md) for prerequisites.
+
+## From reply strings to a search decision
+
+[Distributed SWAP Search](https://github.com/GoGoKo699/Distributed-SWAP-Search) considers one specimen with many signs and a Bell-pair budget. Its [original squared witness](https://github.com/GoGoKo699/Distributed-SWAP-Search/blob/6b84e7e26eae6cb78a9cefac7a8f7f793d9ada9c/science/one-way.md) detects the entropy cost of an isolated defect. The [reply simulation](../science/search.md) here supplies simultaneous gaps after guessing the reverse string. The search project's strengthened entropy proof works at those smaller gaps.

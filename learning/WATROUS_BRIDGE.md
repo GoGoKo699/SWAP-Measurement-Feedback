@@ -30,6 +30,8 @@ Use [Chapter 6, §§6.1.3 and 6.2.3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.6.
 
 The [row proof](../science/converse.md#the-row-bound-for-interactive-protocols) combines the last two normalizations. At dimension four, one reply bit would give squared row norm at most one half. Exactness would need at least nine sixteenths. The contradiction survives any number of forward messages.
 
+For a second use of §6.1.3, form the product of the two local terminal effects on each path in the [search example](../science/search.md#a-trap-in-conditioning-on-one-reply). Sum the two joint accept probabilities before guessing the reply. Then check that an inconsistent guess contributes a fair coin. Reversing this order and averaging conditional rates can lose the signal at a defect. [Chapter 5, Theorem 5.35](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf) explains how the companion proof bounds the resulting gap by a binary test on a classical record and a quantum reference.
+
 ## From two sectors to a general spectrum
 
 For M25–M30, start with the [rare branch](../science/converse.md#what-changes-when-the-large-sector-is-rare). Its probability enters a direct measurement linearly, but its interference amplitude enters through a square root. For many sectors, a label used in two different filters cannot contribute its full probability to both. The completeness condition in §6.1.3 becomes a budget for each label in the [general proof](../science/spectrum.md).
